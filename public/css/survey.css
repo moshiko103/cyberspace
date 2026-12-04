@@ -1,0 +1,97 @@
+.survey-container {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 40%;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+
+}
+
+.survey-container h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.survey-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    /* מרווח בין הכפתורים */
+    margin-bottom: 20px;
+}
+
+.button-column {
+    display: flex;
+    flex-direction: column;
+    width: 48%;
+    text-align: center;
+}
+
+.survey-btn {
+    width: 100%;
+    background: #00965c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s;
+    text-align: center;
+}
+
+.survey-btn:hover {
+    background: #00796B;
+}
+
+.vote-count {
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.survey-btn.disabled {
+    background-color: #f0f0f0;
+    color: #616161;
+    border: 1px solid #ccc;
+    cursor: default;
+}
+
+.vote-message {
+    margin: 0;
+    color: green;
+    font-weight: bold;
+    text-align: center;
+}
+
+@media (max-width: 1280px) {
+    .survey-container {
+        width: 70%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .survey-container {
+        width: 70%;
+    }
+}
+
+@media (max-width: 768px) {
+    .survey-container {
+        width: 80%;
+    }
+}
+
+/* Highlight the answer selected by the current user. */
+.survey-btn.selected-answer {
+    color: #8ee6a0 !important;
+    border-color: #8ee6a0 !important;
+    box-shadow: 0 0 8px rgba(142, 230, 160, 0.22);
+}

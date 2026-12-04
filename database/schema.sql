@@ -1,0 +1,90 @@
+CREATE DATABASE IF NOT EXISTS cyberchat
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE cyberchat;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  username VARCHAR(45) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  fName VARCHAR(45) NULL,
+  lName VARCHAR(45) NULL,
+  email VARCHAR(45) NULL,
+  phoneNumber VARCHAR(10) NULL,
+  joinIn DATETIME NULL,
+  birthday DATE NULL,
+  profession VARCHAR(45) NULL,
+  is_instructor TINYINT(1) NOT NULL DEFAULT 0,
+  experience VARCHAR(500) NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_users_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS courses (
+  courseID INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(45) NOT NULL,
+  description VARCHAR(200) NOT NULL,
+  createdAt DATETIME NOT NULL,
+  creatorName VARCHAR(45) NOT NULL,
+  difficulty VARCHAR(30) NOT NULL,
+  price DECIMAL(10,2) NOT NULL DEFAULT 0,
+  numOfSubs INT UNSIGNED NOT NULL DEFAULT 0,
+  rate DECIMAL(3,2) NULL,
+  PRIMARY KEY (courseID),
+  KEY idx_courses_creator (creatorName)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS course_registrations (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  courseID INT UNSIGNED NOT NULL,
+  userID INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_course_registration (courseID, userID),
+  CONSTRAINT fk_course_registrations_course FOREIGN KEY (courseID) REFERENCES courses(courseID) ON DELETE CASCADE,
+  CONSTRAINT fk_course_registrations_user FOREIGN KEY (userID) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS course_ratings (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  courseID INT UNSIGNED NOT NULL,
+  userID INT UNSIGNED NOT NULL,
+  rating TINYINT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_course_rating (courseID, userID),
+  CONSTRAINT chk_course_rating CHECK (rating BETWEEN 1 AND 5),
+  CONSTRAINT fk_course_ratings_course FOREIGN KEY (courseID) REFERENCES courses(courseID) ON DELETE CASCADE,
+  CONSTRAINT fk_course_ratings_user FOREIGN KEY (userID) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS comments (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(45) NOT NULL,
+  text VARCHAR(400) NOT NULL,
+  is_instructor TINYINT(1) NOT NULL DEFAULT 0,
+  status VARCHAR(20) NOT NULL DEFAULT 'approved',
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS surveys (
+  surveyID INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  subject VARCHAR(255) NOT NULL,
+  ans1 VARCHAR(255) NOT NULL,
+  ans2 VARCHAR(255) NOT NULL,
+  ans3 VARCHAR(255) NOT NULL,
+  ans4 VARCHAR(255) NOT NULL,
+  ans1Counter INT UNSIGNED NOT NULL DEFAULT 0,
+  ans2Counter INT UNSIGNED NOT NULL DEFAULT 0,
+  ans3Counter INT UNSIGNED NOT NULL DEFAULT 0,
+  ans4Counter INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (surveyID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS survey_votes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  surveyID INT UNSIGNED NOT NULL,
+  username VARCHAR(45) NOT NULL,
+  selectedAnswer TINYINT UNSIGNED NULL DEFAULT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_survey_vote (surveyID, username),
+  CONSTRAINT fk_survey_votes_survey FOREIGN KEY (surveyID) REFERENCES surveys(surveyID) ON DELETE CASCADE,
+  CONSTRAINT fk_survey_votes_username FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

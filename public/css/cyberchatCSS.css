@@ -1,0 +1,202 @@
+form {
+    display: flex;
+    width: 60%;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #9b9b9b;
+    border-radius: 10px;
+    margin-bottom: 50px;
+    background-color: rgba(0, 0, 0, 0.3);
+    flex-wrap: wrap;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: right;
+    font-size: 24px;
+}
+
+input[type="text"],
+textarea {
+    display: inline-block;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input[type="text"] {
+    width: 100%;
+}
+
+textarea {
+    height: 150px;
+    width: 100%;
+    resize: none;
+}
+
+.form-group.name {
+    width: 30%;
+    margin-left: 30px;
+}
+
+.form-group.text {
+    width: 96%;
+}
+
+.form-group-button {
+    width: 100%;
+    text-align: center;
+}
+
+input[type="submit"] {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #08912a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #0aa530;
+}
+
+.comment-box {
+    min-height: 40px;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: rgba(165, 165, 165, 0.1);
+}
+
+.comment-box .name {
+    margin-left: 30px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 22px;
+    flex: 0 0 10%;
+    text-align: right;
+}
+
+.comment-box .text {
+    font-size: 18px;
+    color: #d4d4d4;
+    flex: 1 1 80%;
+    text-align: right;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 1280px) {
+    form {
+        width: 70%;
+    }
+}
+
+@media (max-width: 1024px) {
+    form {
+        width: 80%;
+    }
+}
+
+@media (max-width: 768px) {
+    form {
+        width: 90%;
+    }
+}
+
+/* Compact chat heading and comment editing controls */
+.comments-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: rtl;
+    margin-bottom: 12px;
+}
+
+.comments-heading {
+    font-size: 46px;
+    text-align: right;
+    margin: 0;
+}
+
+.comments-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 15px;
+    background: rgba(142, 230, 160, 0.14);
+    border: 1px solid rgba(142, 230, 160, 0.45);
+    color: #8ee6a0;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.comment-box {
+    position: relative;
+    padding-left: 72px;
+}
+
+.comment-edit-form {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.comment-edit-form .comment-edit-toggle,
+.comment-edit-form .comment-edit-save {
+    padding: 4px 8px;
+    border: 1px solid rgba(142, 230, 160, 0.55);
+    border-radius: 5px;
+    background: rgba(8, 145, 42, 0.16);
+    color: #8ee6a0;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.comment-edit-form .comment-edit-toggle:hover,
+.comment-edit-form .comment-edit-save:hover {
+    background: rgba(8, 145, 42, 0.3);
+}
+
+.comment-edit-form textarea {
+    width: min(260px, 65vw);
+    height: 90px;
+    margin-top: 2px;
+    background: #fff;
+    color: #222;
+    font-size: 14px;
+}
+
+.comment-edit-form [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .comments-heading { font-size: 36px; }
+    .comment-box { padding-left: 64px; }
+}

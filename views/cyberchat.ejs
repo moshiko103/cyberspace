@@ -1,0 +1,71 @@
+<%- include('includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/cyberchatCSS.css">
+    <title>צ'אט סייבר</title>
+    </head>
+
+    <body>
+        <%- include('includes/menu.ejs') %>
+
+            <main class="container">
+                <div class="blackbox">
+                    <h1 style="font-size: 46px;">Chat</h1>
+                    <% if (user) { %>
+                        <p style="font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 5px;">
+                            שלום <%= user %>, הגב והצטרף לצ'אט הקהילתי שלנו!
+                        </p>
+                        <% } %>
+                            <form method="post" action="/save-comment">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <!-- הכנסת שם המשתמש כשדה חבוי -->
+                                <input type="hidden" name="name" value="<%= user ? user : 'אנונימי' %>">
+                                <input type="hidden" name="isInstructor" value="<%= isInstructor %>">
+
+                                <div class="form-group text">
+                                    <label for="text">תגובה:</label>
+                                    <textarea id="text" name="text" placeholder="הכנס תגובה..." maxlength="400" required></textarea>
+                                </div>
+                                <div class="form-group form-group-button">
+                                    <input type="submit" value="שלח תגובה">
+                                </div>
+                            </form>
+
+                            <div class="comments-heading-row">
+                                <h1 class="comments-heading">תגובות</h1>
+                                <span class="comments-count" aria-label="מספר תגובות"><%= comments.length %></span>
+                            </div>
+                            <p>
+                                <% if (comments.length> 0) {
+                                    let reversedComments = comments.slice().reverse();
+                                    for (let c in reversedComments) { %>
+                                    <div class="comment-box">
+                                        <div class="name">
+                                            <% if (reversedComments[c].is_instructor) { %>
+                                                <span style="color: gray; font-size: 24px;">&#9733;</span> <!-- כוכב אפור -->
+                                            <% } %>
+                                            <% if (user && reversedComments[c].name === user) { %>
+                                                <span style="color: #8ee6a0;"><%= reversedComments[c].name %></span>
+                                            <% } else { %>
+                                                <%= reversedComments[c].name %>
+                                            <% } %>:
+                                        </div>
+                                        <div class="text">
+                                            <%= reversedComments[c].text %>
+                                        </div>
+                                        <% if (user && reversedComments[c].name === user) { %>
+                                            <form class="comment-edit-form" method="post" action="/edit-comment/<%= reversedComments[c].id %>">
+                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                <button class="comment-edit-toggle" type="button" onclick="const f=this.closest('form'); const t=f.querySelector('textarea'); const opening=t.hidden; t.hidden=!opening; f.querySelector('.comment-edit-save').hidden=!opening; this.textContent=opening?'סגור':'ערוך';" aria-label="ערוך תגובה">ערוך</button>
+                                                <textarea name="text" maxlength="400" required hidden><%= reversedComments[c].text %></textarea>
+                                                <button class="comment-edit-save" type="submit" hidden>שמור</button>
+                                            </form>
+                                        <% } %>
+                                    </div>
+                                    <% } } %>
+                            </p>
+                </div>
+            </main>
+
+            <%- include('includes/end.ejs') %>
+    </body>
+
+    </html>

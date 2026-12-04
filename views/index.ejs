@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he">
+
+<head>
+    <link rel="stylesheet" href="/css/indexCSS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <title>דף הבית</title>
+</head>
+
+<body>
+
+
+
+    <main>
+
+        <img src="images/logo.png" alt="לוגו" class="logo">
+
+
+        <div class="form-container">
+            <h2 id="formTitle">התחברות</h2>
+            <form id="mainForm" action="/login" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <div class="form-group">
+                    <label for="username">שם משתמש:</label>
+                    <input type="text" id="username" name="username" maxlength="45" required>
+                    <% if (typeof error !=='undefined' && error==='User not found' ) { %>
+                        <div class="error-message" style="color: red; font-weight: bold;">
+                            <%= error %>
+                        </div>
+                        <% } %>
+                </div>
+                <div class="form-group">
+                    <label for="password">סיסמה:</label>
+                    <input type="password" id="password" name="password" maxlength="45" required>
+                    <% if (typeof error !=='undefined' && error==='Incorrect password' ) { %>
+                        <div class="error-message" style="color: red; font-weight: bold;">
+                            <%= error %>
+                        </div>
+                        <% } %>
+                </div>
+
+                <!-- שדות הרשמה (הרשמה) -->
+                <div id="extraFields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fName">שם פרטי:</label>
+                            <input type="text" id="fName" name="fName" maxlength="45">
+                        </div>
+                        <div class="form-group">
+                            <label for="lName">שם משפחה:</label>
+                            <input type="text" id="lName" name="lName" maxlength="45">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">אימייל:</label>
+                        <input type="email" id="email" name="email" maxlength="45">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birthday">תאריך לידה:</label>
+                            <input type="date" id="birthday" name="birthday">
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">טלפון:</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" maxlength="10">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profession">מקצוע:</label>
+                        <input type="text" id="profession" name="profession" maxlength="45">
+                    </div>
+                    <div class="form-group-checkbox">
+                        <label for="is_instructor">האם תרצה לפרסם קורסים ולשתף את הידע שלך עם הקהילה?</label>
+                        <input type="checkbox" id="is_instructor" name="is_instructor" value="on">
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">ידע וניסיון:</label>
+                        <textarea id="experience" name="experience" rows="4"
+                            placeholder="שתף אותנו בניסיון שלך שנבדוק אם אתה מתאים" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <button type="submit" id="submitBtn" class="submit-btn">התחבר</button>
+                <p id="toggleRegister" class="toggle-link">עדיין לא רשום? <a href="#">הירשם עכשיו!</a></p>
+            </form>
+
+            <% if (typeof error !=='undefined' && error) { %>
+                <div class="error-message" style="color: red; font-weight: bold;">
+                    <%= error %>
+                </div>
+                <% } %>
+        </div>
+
+    </main>
+    <script src="/script/auth.js"></script>
+
+</body>
+
+</html>

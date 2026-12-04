@@ -1,0 +1,398 @@
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.welcome-section h1 {
+  font-size: 2.5rem;
+  color: var(--cyber-green);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.welcome-section p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.pages-section {
+  padding: 4rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-card {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+  border-radius: 10px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyber-green), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.page-card:hover::before {
+  transform: translateX(100%);
+}
+
+.page-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 255, 0, 0.2);
+  border-color: var(--cyber-green);
+}
+
+.mobile-redcard {
+  display: none;
+  border: 1px solid rgba(255, 0, 0, 0.2);
+  height: 70px;
+  padding: 0;
+  align-items: center;
+}
+
+.mobile-redcard::before {
+  background: linear-gradient(90deg, transparent, rgb(255, 0, 0), transparent);
+}
+
+.mobile-redcard:hover {
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+  border-color: rgb(255, 0, 0);
+}
+
+.page-card h3 {
+  color: var(--cyber-green);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.mobile-redcard h3 {
+  color: rgb(219, 0, 0);
+  font-size: 1.3rem;
+  margin-bottom: 0;
+}
+
+.page-card p {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.videos-section {
+  padding: 4rem 2rem;
+  background: rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.videos-section h2 {
+  color: var(--cyber-green);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.videos-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.videos-wrapper {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.video-item {
+  flex: 0 0 calc(33.333% - 1rem);
+  min-width: calc(33.333% - 1rem);
+  aspect-ratio: 16/9;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.video-item iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.scroll-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+  color: var(--cyber-green);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.scroll-button:hover {
+  background: rgba(0, 255, 0, 0.2);
+  border-color: var(--cyber-green);
+}
+
+.scroll-left {
+  left: 1rem;
+}
+
+.scroll-right {
+  right: 1rem;
+}
+
+/* עיצוב למודעה הצפה */
+
+.floating-redlink {
+  position: fixed;
+  right: 0px;
+  top: 180px;
+  padding: 15px;
+  cursor: pointer;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 250px;
+  background: rgba(5, 0, 0, 0.849);
+  border: 1px solid rgba(255, 0, 0, 0.316);
+  border-right-width: 0px;
+  border-top-left-radius: 7px;
+  border-bottom-left-radius: 7px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: rgb(255, 0, 0);
+}
+
+.floating-redlink:hover::before {
+  transform: translateX(100%);
+}
+
+.floating-redlink:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.315);
+  border-color: rgb(255, 0, 0);
+}
+
+.floating-redlink h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+/* עיצוב לרקע מוחשך */
+.vulnerability-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1999;
+}
+
+/* עיצוב לטופס דיווח */
+.vulnerability-form {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(5, 0, 0, 0.95);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+  width: 40%;
+  z-index: 2000;
+  border: 1px solid rgba(255, 0, 0, 0.5);
+}
+
+.vulnerability-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: rgb(255, 0, 0);
+}
+
+.vulnerability-form .form-group {
+  margin-bottom: 15px;
+}
+
+.vulnerability-form .form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: rgb(180, 180, 180);
+}
+
+.vulnerability-form .form-group input,
+.vulnerability-form .form-group textarea,
+.vulnerability-form .form-group select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.8);
+  color: rgb(180, 180, 180);
+  resize: none;
+}
+
+.vulnerability-form .form-group-button input {
+  width: 100%;
+  padding: 10px;
+  background-color: rgba(175, 0, 0, 0.8);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 20px;
+  margin-bottom: 0px;
+}
+
+.vulnerability-form .form-group-button input:hover {
+  background-color: rgba(255, 0, 0, 1);
+}
+
+/* כפתור סגירה */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.close-btn:hover svg path {
+  stroke: #ff4d4d;
+}
+
+
+@media (max-width: 1724px) {
+  .floating-redlink {
+    width: 60px; /* גודל קטן יותר */
+    height: 60px; /* גובה קטן יותר */
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .floating-redlink h3 {
+    display: none; /* לא להציג את הטקסט */
+  }
+
+  .floating-redlink::before {
+    content: "❗"; /* סימן קריאה במקום טקסט */
+    font-size: 30px;
+  }
+
+  /* כשתעמוד עם העכבר על סימן הקריאה, יופיע הטקסט */
+  .floating-redlink:hover {
+    width: 250px;
+    height: 60px;
+  }
+
+  .floating-redlink:hover h3 {
+    display: block;
+  }
+
+  .floating-redlink:hover::before {
+    content: ""; /* מסיר את סימן הקריאה */
+  }
+}
+
+@media (max-width: 1024px) {
+  .vulnerability-form {
+    width: 60%;
+  }
+}
+
+@media (max-width: 768px) {
+  .welcome-section {
+    padding: 2rem 1rem;
+  }
+
+  .welcome-section h1 {
+    font-size: 2rem;
+  }
+
+  .pages-section {
+    padding: 2rem 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .video-item {
+    flex: 0 0 calc(100% - 1rem);
+    min-width: calc(100% - 1rem);
+  }
+
+  .vulnerability-form {
+    width: 80%;
+  }
+
+  .floating-redlink {
+    display: none; /* מסתירים את המודעה הצפה */
+}
+.mobile-redcard {
+    display: grid; /* מציגים את הכרטיס בתוך הזרימה של הדף */
+}
+  
+}
+
+@media (max-width: 480px) {
+  .vulnerability-form {
+    width: 95%; /* כמעט כל המסך */
+    padding: 1.5rem; /* קצת פחות שוליים */
+  }
+}
+
+
+
+
+
+
+
+

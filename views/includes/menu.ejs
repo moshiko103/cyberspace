@@ -1,0 +1,15 @@
+<header class="container-fluid">
+    <nav>
+        <a href="/logout" class="signout-btn" id="signout-btn">
+            <i class="fa fa-sign-out"></i> התנתק
+        </a>
+        <ul id="menu">
+            <li><a class="<%= activePage === 'homepage' ? 'active' : '' %>" href="/homepage">דף הבית</a></li>
+            <li><a class="<%= activePage === 'cyberspace' ? 'active' : '' %>" href="/cyberspace">קורסי סייבר</a></li>
+            <li><a class="<%= activePage === 'cyber_atack' ? 'active' : '' %>" href="/cyber_atack">מתקפות סייבר</a></li>
+            <li><a class="<%= activePage === 'cyberchat' ? 'active' : '' %>" href="/cyberchat">Chat</a></li>
+        </ul>
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <img class="logo" src="/images/logo.png" alt="לוגו">
+    </nav>
+</header>

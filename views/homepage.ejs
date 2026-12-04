@@ -1,0 +1,115 @@
+<%- include('includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/homepageCSS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <title>דף הבית</title>
+    </head>
+
+    <body>
+        <%- include('includes/menu.ejs') %>
+
+            <main>
+                <section class="welcome-section">
+                    <h1>שלום <%= user %>! ברוכים הבאים לעולם הסייבר</h1>
+                    <p>גלו את עולם אבטחת הסייבר המרתק שלנו. כאן תמצאו את החדשות הכי עדכניות בעולם הסייבר בסרטונים
+                        מעניינים, מידע מקיף מקורסי סייבר בכל התחומים, ניתוח מתקפות סייבר עדכניות עם סקרים בנושא, וקהילה
+                        תוססת מג'וניורים ועד מומחי אבטחה. הצטרפו אלינו למסע מרתק בעולם הסייבר.</p>
+                </section>
+
+                        <!-- מודעה צפה בצד ימין -->
+        <div id="floating-redlink" class="floating-redlink" onclick="toggleForm()">
+            <h3>מצאת חולשה חדשה? דווח לנו!</h3>
+        </div>
+
+        <!-- רקע מוחשך לטופס -->
+<div class="vulnerability-overlay" id="vulnerabilityOverlay"></div>
+        <!-- טופס דיווח על חולשה -->
+        <form method="post" action="https://roysp.mtacloud.co.il/save-vulnerability1.php" class="vulnerability-form" id="vulnerabilityForm">
+            <button class="close-btn" onclick="toggleForm()">   
+                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 6L18 18M6 18L18 6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+
+            <h2 style="width: 100%; text-align: center; font-size: 36px; margin-bottom: 20px;">דיווח על התגלות חולשה</h2>
+            <div class="form-group">
+                <label for="vuln_name">שם החולשה:</label>
+                <input type="text" id="vuln_name" name="vuln_name" placeholder="הכנס שם החולשה" maxlength="45" required>
+            </div>
+            <div class="form-group">
+                <label for="vuln_description">תיאור החולשה:</label>
+                <textarea id="vuln_description" name="vuln_description" placeholder="תיאור מפורט של החולשה" maxlength="200" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="discovery_method">אופן הגילוי:</label>
+                <textarea id="discovery_method" name="discovery_method" placeholder="כיצד גילית את החולשה?" maxlength="100" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="severity">רמת חומרה:</label>
+                <select id="severity" name="severity" required>
+                    <option value="">בחר רמה</option>
+                    <option value="low">נמוכה</option>
+                    <option value="medium">בינונית</option>
+                    <option value="high">גבוהה</option>
+                    <option value="critical">קריטית</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="contact_info">פרטי יצירת קשר:</label>
+                <input type="text" id="contact_info" name="contact_info" placeholder="הכנס טלפון או מייל (לא חובה)" maxlength="45">
+            </div>
+            <div class="form-group form-group-button">
+                <input type="submit" value="שלח דיווח">
+            </div>
+        </form>
+
+                <section class="pages-section">
+                    <div class="page-card mobile-redcard" onclick="toggleForm()">
+                        <h3 class="h3vun">מצאת חולשה חדשה? דווח לנו!</h3>
+                        </div>
+                    <a href="/cyberspace" class="page-card">
+                        <h3>קורסי סייבר</h3>
+                        <p>גלו את מגוון הקורסים המקצועיים שלנו בתחום הסייבר. מתחילים או מתקדמים, יש לנו את הקורס המושלם
+                            בשבילכם.</p>
+                    </a>
+                    <a href="/cyber_atack" class="page-card">
+                        <h3>מתקפות סייבר</h3>
+                        <p>למדו על מתקפות סייבר עדכניות והשתתפו בסקרים שלנו בנושא.</p>
+                    </a>
+                    <a href="/cyberchat" class="page-card">
+                        <h3>Cyber Chat</h3>
+                        <p>הצטרפו לקהילת הסייבר שלנו. שתפו ידע, שאלו שאלות, והתחברו עם מומחים ועמיתים מהתחום.</p>
+                    </a>
+                </section>
+
+                <section class="videos-section">
+                    <h2>סרטוני חדשות סייבר</h2>
+                    <div class="videos-container">
+                        <button class="scroll-button scroll-right">❮</button>
+                        <div class="videos-wrapper">
+                            <div class="video-item">
+                                <iframe src="https://www.youtube.com/embed/IluKcbamqfk" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe src="https://www.youtube.com/embed/Fg9hCKH1sYs" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe src="https://www.youtube.com/embed/mchImdgyJ_Y" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe src="https://www.youtube.com/embed/TLPHmHPaCiQ" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe src="https://www.youtube.com/embed/kqaMIFEz15s" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <button class="scroll-button scroll-left">❯</button>
+                    </div>
+                </section>
+            </main>
+
+            <script src="/script/indexScript.js" defer></script>
+
+            <%- include('includes/end.ejs') %>
+    </body>
+
+    </html>

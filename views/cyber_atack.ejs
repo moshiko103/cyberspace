@@ -1,0 +1,165 @@
+<%- include('includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/cyberspaceCSS.css">
+    <link rel="stylesheet" href="/css/survey.css">
+    <title>מתקפות סייבר</title>
+
+    </head>
+
+    <body>
+        <%- include('includes/menu.ejs') %>
+
+            <main class="container">
+
+                <div class="blackbox">
+
+                    <h1>מתקפות סייבר</h1>
+                    <p>מתקפות סייבר הן פעולות זדוניות שמטרתן לפגוע במערכות מחשב, רשתות, או משתמשים, תוך שימוש בטכניקות
+                        שונות לשיבוש, גניבת מידע, או השגת שליטה בלתי מורשית. מתקפות אלו מתבצעות על ידי יחידים, קבוצות,
+                        או אפילו מדינות, ומטרתן יכולה להיות כלכלית, פוליטית, או אישית.</p>
+
+                    <h2>סוגי מתקפות עיקריים</h2>
+                    <ul>
+                        <li><strong>פישינג (Phishing):</strong> שימוש במיילים או הודעות מזויפות המתחזות לארגונים מוכרים
+                            במטרה לגנוב נתונים אישיים.</li>
+                        <li><strong>תוכנות כופר (Ransomware):</strong> מתקפות החוסמות גישה למידע או למערכת ודורשות כופר
+                            עבור שחרורם.</li>
+                        <li><strong>מתקפות DDoS:</strong> שיבוש שירותים מקוונים על ידי העמסת יתר של שרתים.</li>
+                        <li><strong>פריצות למאגרי מידע:</strong> חדירה למערכות של חברות לצורך גניבת מידע רגיש.</li>
+                        <li><strong>מתקפות על שרשראות אספקה:</strong> ניצול של חולשות באפליקציות או בשירותי צד שלישי.
+                        </li>
+                    </ul>
+
+                    <h2>השפעות המתקפות</h2>
+                    <p>מתקפות סייבר עלולות לגרום לנזק כלכלי, השבתת שירותים חיוניים, ופגיעה בפרטיות המשתמשים. לדוגמה,
+                        תאגידים עשויים לאבד כסף ומוניטין, תשתיות קריטיות עלולות להיפגע, ומשתמשים עלולים לחוות גניבת
+                        זהות.</p>
+
+                    <h2>התמודדות עם מתקפות סייבר</h2>
+                    <p>התמודדות כוללת העלאת מודעות, עדכון מערכות, גיבוי נתונים, שימוש באמצעי זיהוי חזקים ושיתוף פעולה
+                        בינלאומי. רק באמצעות חדשנות ומודעות מתמשכת ניתן להפחית את הסיכון למתקפות.</p>
+
+                    <h2>הגורמים למתקפות סייבר</h2>
+                    <p>מתקפות סייבר מתבצעות ממגוון סיבות, ביניהן מניעים פוליטיים, ריגול תעשייתי, מניעים אישיים, או פשוט
+                        רצון ליצור כאוס. ארגוני פשע מאורגן ומדינות עוינות משתמשים בכלים מתקדמים כדי להוציא לפועל מתקפות
+                        מתוחכמות במיוחד.</p>
+
+                    <h2>טכנולוגיות מתקדמות להגנה</h2>
+                    <ul>
+                        <li><strong>בינה מלאכותית (AI):</strong> משמשת לזיהוי ותגובה מהירה לאיומים.</li>
+                        <li><strong>אימות רב-שלבי (MFA):</strong> מונע גישה לא מורשית למערכות.</li>
+                        <li><strong>הצפנה:</strong> מונעת גישה למידע על ידי גורמים לא מורשים.</li>
+                        <li><strong>מערכות ניטור מתקדמות:</strong> מזהות פעילות חריגה ומתריעות על איומים בזמן אמת.</li>
+                    </ul>
+
+                    <h2>החשיבות של מודעות המשתמש</h2>
+                    <p>הגורם האנושי הוא אחד הנקודות הפגיעות ביותר במערכות אבטחת מידע. הדרכות, סדנאות והעלאת מודעות הן
+                        קריטיות בהגנה מפני מתקפות סייבר. משתמשים צריכים לדעת כיצד לזהות מיילים מזויפים, להימנע מהורדת
+                        קבצים לא מוכרים, ולשמור על סיסמאות חזקות ומעודכנות.</p>
+
+                    <h2>סיכום</h2>
+                    <p>מתקפות סייבר מהוות איום ממשי על הארגונים והמשתמשים הפרטיים כאחד. ההתמודדות עם האיום מחייבת שילוב
+                        של טכנולוגיות מתקדמות, מודעות אנושית, והסדרה משפטית מקיפה. השקעה מתמשכת בתחום זה תסייע להבטיח
+                        מרחב סייבר בטוח יותר לכולם.</p>
+
+
+
+
+
+                    <h1 style="  font-size: 42px; color: var(--cyber-green); margin-top: 40px; margin-bottom: 30px; text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);">ענה על הסקרים
+                        ושתף את דעתך איתנו</h1>
+
+                    <% if (surveys.length> 0) { %>
+                        <% surveys.forEach(survey=> { %>
+                            <div class="survey-container">
+                                <h3>
+                                    <%= survey.subject %>
+                                </h3>
+
+                                <% if (survey.hasVoted) { %>
+                                    <div class="survey-row">
+                                        <div class="button-column">
+                                            <button type="button" class="survey-btn disabled <%= Number(survey.selectedAnswer) === 1 ? 'selected-answer' : '' %>">
+                                                <%= survey.ans1 %>
+                                            </button>
+                                            <p class="vote-count">
+                                                <%= survey.ans1Counter %> הצבעות
+                                            </p>
+                                        </div>
+                                        <div class="button-column">
+                                            <button type="button" class="survey-btn disabled <%= Number(survey.selectedAnswer) === 2 ? 'selected-answer' : '' %>">
+                                                <%= survey.ans2 %>
+                                            </button>
+                                            <p class="vote-count">
+                                                <%= survey.ans2Counter %> הצבעות
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="survey-row">
+                                        <div class="button-column">
+                                            <button type="button" class="survey-btn disabled <%= Number(survey.selectedAnswer) === 3 ? 'selected-answer' : '' %>">
+                                                <%= survey.ans3 %>
+                                            </button>
+                                            <p class="vote-count">
+                                                <%= survey.ans3Counter %> הצבעות
+                                            </p>
+                                        </div>
+                                        <div class="button-column">
+                                            <button type="button" class="survey-btn disabled <%= Number(survey.selectedAnswer) === 4 ? 'selected-answer' : '' %>">
+                                                <%= survey.ans4 %>
+                                            </button>
+                                            <p class="vote-count">
+                                                <%= survey.ans4Counter %> הצבעות
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <p class="vote-message">כבר הצבעת לסקר הזה</p>
+
+                                    <% } else { %>
+                                        <form method="POST" action="/submit-survey">
+                                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                            <input type="hidden" name="surveyId" value="<%= survey.surveyID %>">
+
+                                            <div class="survey-row">
+                                                <div class="button-column">
+                                                    <button type="submit" name="answer" value="ans1Counter"
+                                                        class="survey-btn">
+                                                        <%= survey.ans1 %>
+                                                    </button>
+                                                </div>
+                                                <div class="button-column">
+                                                    <button type="submit" name="answer" value="ans2Counter"
+                                                        class="survey-btn">
+                                                        <%= survey.ans2 %>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="survey-row">
+                                                <div class="button-column">
+                                                    <button type="submit" name="answer" value="ans3Counter"
+                                                        class="survey-btn">
+                                                        <%= survey.ans3 %>
+                                                    </button>
+                                                </div>
+                                                <div class="button-column">
+                                                    <button type="submit" name="answer" value="ans4Counter"
+                                                        class="survey-btn">
+                                                        <%= survey.ans4 %>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <% } %>
+                            </div>
+                            <% }); %>
+                                <% } %>
+
+                </div>
+            </main>
+
+            <%- include('includes/end.ejs') %>
+    </body>
+
+    </html>

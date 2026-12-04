@@ -1,0 +1,195 @@
+<%- include('includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/cyberspaceCSS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <title>קורסי סייבר</title>
+    </head>
+
+    <body>
+        <%- include('includes/menu.ejs') %>
+
+            <main class="container">
+
+                <div class="blackbox">
+                    <h1>קורסי סייבר</h1>
+                    <p>מעוניין להתחיל ללמוד ולהכנס לעולם הסייבר? אתה כבר חזק בעניינים אבל רוצה להרחיב את הידע ולהיפתח
+                        לתחומים חדשים? או שבעצם אתה חושב שיש לך מספיק ידע על מנת להעביר אותו הלאה בצורה הטובה ביותר?
+                        <br> כאן הקהילה שלנו מקבלת הזדמנות גם להנות וללמוד תחומים חדשים בעולם הסייבר וגם להעביר את הידע
+                        הלאה לצבור מוניטין מהצבעות הקהל וליצור מקור הכנסה נוסף!
+                    </p>
+
+                    <div class="courses-header">
+                        <h1 style="font-size: 46px; text-align: right;">רשימת קורסים:</h1>
+                        <button id="toggleCourseForm" class="publish-course-btn"
+                            data-is-instructor="<%= isInstructor %>"
+                            title="<%= isInstructor ? '' : 'אתה לא מרצה ולכן לא יכול לפרסם קורסים' %>">+ פרסם קורס
+                            משלך</button>
+                    </div>
+
+                    <!-- טופס פרסום קורס (מוסתר כברירת מחדל) -->
+                    <form id="courseForm" action="/publish-course" method="POST" style="display: none;"
+                        class="course-form">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <div>
+                            <label>שם הקורס:</label>
+                            <input type="text" name="name" maxlength="45" required>
+                        </div>
+                        <div>
+                            <label>תיאור:</label>
+                            <textarea name="description" maxlength="200" required></textarea>
+                        </div>
+                        <div>
+                            <label>רמת קושי:</label>
+                            <select name="difficulty" required>
+                                <option value="מתחילים">קל</option>
+                                <option value="בינוני">בינוני</option>
+                                <option value="מתקדמים">קשה</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>מחיר:</label>
+                            <input type="number" name="price" min="0" max="100000" required>
+                        </div>
+
+                        <input type="hidden" id="creatorName" name="creatorName" value="<%= user %>">
+
+                        <button type="submit">פרסם קורס</button>
+                    </form>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>מספר קורס</th>
+                                    <th>שם הקורס</th>
+                                    <th>תיאור</th>
+                                    <th>תאריך יצירה</th>
+                                    <th>יוצר</th>
+                                    <th>מספר נרשמים</th>
+                                    <th>רמת קושי</th>
+                                    <th>דירוג</th>
+                                    <th>מחיר</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (courses.length> 0) {
+                                    let reversedCourses = courses.slice().reverse();
+                                    for (let c in reversedCourses) {
+                                    const course = reversedCourses[c];
+                                    const isRegistered = userCourses.some(c => c.courseID === course.courseID);
+                                    %>
+                                    <tr>
+                                        <td data-label="מספר קורס">
+                                            <%= course.courseID %>
+                                        </td>
+                                        <td data-label="שם הקורס">
+                                            <%= course.name %>
+                                        </td>
+                                        <td data-label="תיאור">
+                                            <%= course.description %>
+                                        </td>
+                                        <td data-label="תאריך יצירה">
+                                            <%= new Date(course.createdAt).toLocaleDateString('he-IL') %>
+                                        </td>
+                                        <td data-label="יוצר">
+                                            <%= course.creatorName %>
+                                        </td>
+                                        <td data-label="מס' נרשמים">
+                                            <%= course.numOfSubs %>
+                                        </td>
+                                        <td data-label="רמת קושי">
+                                            <%= course.difficulty %>
+                                        </td>
+                                        <td data-label="דירוג">
+                                            <%= course.rate %>
+                                        </td>
+                                        <td data-label="מחיר">
+                                            <%= course.price %>
+                                        </td>
+                                        <td data-label="">
+                                            <% if (course.creatorName===user) { %>
+                                                <p style="font-size: medium;">אתה הוא יוצר הקורס ❤️</p>
+                                                <% } else { %>
+                                                    <% if (!isRegistered) { %>
+                                                        <form action="/register-course/<%= course.courseID %>"
+                                                            method="POST">
+                                                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                            <button type="submit">הירשם</button>
+                                                        </form>
+                                                        <% } else { %>
+                                                            <% if (course.userRating) { %>
+                                                                <p style="font-size: medium;">הציון שנתת לקורס:</p>
+                                                                <div class="stars">
+                                                                    <% for (let i=1; i <=5; i++) { %>
+                                                                        <span
+                                                                            class="<%= i <= course.userRating ? 'filled-star' : 'empty-star' %>">★</span>
+                                                                        <% } %>
+                                                                </div>
+                                                                <% } else { %>
+                                                                    <form action="/rate-course/<%= course.courseID %>"
+                                                                        method="POST" class="rating-form">
+                                                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                                        <div class="star-rating">
+                                                                            <% for (let i=5; i>= 1; i--) { %>
+                                                                                <input type="radio"
+                                                                                    id="star<%= i %>-<%= course.courseID %>"
+                                                                                    name="rating" value="<%= i %>">
+                                                                                <label
+                                                                                    for="star<%= i %>-<%= course.courseID %>"><i
+                                                                                        class="fas fa-star"></i></label>
+                                                                                <% } %>
+                                                                        </div>
+                                                                        <button type="submit">שלח דירוג</button>
+                                                                    </form>
+                                                                    <% } %>
+                                                                        <% } %>
+                                                                            <% } %>
+                                        </td>
+                                    </tr>
+                                    <% } } %>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </main>
+
+            <script>
+                const isInstructor = document.getElementById("toggleCourseForm").getAttribute("data-is-instructor") === "1";
+
+                document.getElementById("toggleCourseForm").addEventListener("click", function () {
+                    let form = document.getElementById("courseForm");
+                    form.style.display = form.style.display === "none" ? "flex" : "none";
+                });
+
+                // אם המשתמש לא מרצה, נעשה disabled לכפתור
+                if (!isInstructor) {
+                    document.getElementById("toggleCourseForm").disabled = true;
+                    document.getElementById("toggleCourseForm").style.backgroundColor = "#cccccc";
+                }
+
+                document.querySelectorAll(".rating-form").forEach(form => {
+                    form.addEventListener("submit", function (event) {
+                        let selectedRating = form.querySelector("input[name='rating']:checked");
+                        if (!selectedRating) {
+                            event.preventDefault(); // מונע שליחת הטופס
+                            let errorMessage = document.createElement("p");
+                            errorMessage.textContent = "אנא בחר דירוג!";
+                            errorMessage.style.color = "red";
+                            errorMessage.style.fontWeight = "bold";
+
+                            // לבדוק אם ההודעה כבר קיימת כדי למנוע כפילויות
+                            if (!form.querySelector(".rating-error")) {
+                                errorMessage.classList.add("rating-error");
+                                form.appendChild(errorMessage);
+                            }
+                        }
+                    });
+                });
+
+            </script>
+            <%- include('includes/end.ejs') %>
+    </body>
+
+    </html>

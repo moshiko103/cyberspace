@@ -1,8 +1,10 @@
 # CyberSpace — Cybersecurity Learning Community
 
-CyberSpace is a web application built to support a community of people learning about cybersecurity. It brings together course discovery, learner interaction, community discussions, and cybersecurity-focused polls in one place.
+CyberSpace is a web application developed as a final project for a Server-Side Development course during my B.Sc. studies in Information Systems.
 
-The project demonstrates a traditional server-rendered JavaScript web application, with authentication, relational data storage, and server-side validation.
+The project was designed to provide hands-on experience and an in-depth understanding of server-side development technologies and concepts, including Node.js, Express.js, EJS, MySQL, authentication, session management, database integration, and server-side validation.
+
+Through the development of a cybersecurity learning community platform, the project combines academic knowledge with practical implementation, covering the full development flow from handling client requests to processing business logic and managing relational database operations.
 
 ## Highlights
 
